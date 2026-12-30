@@ -2,12 +2,16 @@
 
 Tetris in einem echten dreidimensionalen Schacht. Steine lassen sich um alle drei Achsen drehen, und statt Linien verschwinden komplett gefüllte Schichten. Umgesetzt mit Three.js und Vite, Klänge und Musik werden per WebAudio zur Laufzeit erzeugt.
 
+Direkt im Browser spielen: https://mgrunig.github.io/3D-Tetris/
+
 ## Starten
 
 ```sh
 npm install
 npm run dev
 ```
+
+Jeder Push auf `main` wird getestet, gebaut und auf GitHub Pages veröffentlicht (`.github/workflows/pages.yml`).
 
 `npm run build` erzeugt `dist/index.html`, eine einzelne Datei mit allem darin. Sie läuft per Doppelklick und auf jedem statischen Webserver. `npm test` prüft die Spiellogik.
 
