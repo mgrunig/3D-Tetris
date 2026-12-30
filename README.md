@@ -1,19 +1,31 @@
 # 3D Tetris
 
-Tetris in einem echten dreidimensionalen Schacht. Steine lassen sich um alle drei Achsen drehen, und statt Linien verschwinden komplett gefüllte Schichten. Umgesetzt mit Three.js und Vite, Klänge und Musik werden per WebAudio zur Laufzeit erzeugt.
+Tetris in einem echten dreidimensionalen Schacht. Steine lassen sich um alle drei Achsen drehen, und statt Linien verschwinden komplett gefüllte Schichten. Umgesetzt mit three.js, Klänge und Musik werden per WebAudio zur Laufzeit erzeugt.
 
-Direkt im Browser spielen: https://mgrunig.github.io/3D-Tetris/
+## Sofort spielen
 
-## Starten
+Online: **https://mgrunig.github.io/3D-Tetris/**
 
-```sh
-npm install
-npm run dev
+[`dist/3D-Tetris.html`](dist/3D-Tetris.html) enthält das komplette Spiel in einer Datei. Herunterladen, doppelklicken, spielen, auch ohne Internet. Diese Datei kann beliebig weitergegeben werden.
+
+## Entwickeln
+
+Benötigt wird nur Node.js, für den lokalen Server ist nichts zu installieren.
+
+```
+npm start
 ```
 
-GitHub Pages veröffentlicht den Branch `main` direkt. Die `index.html` im Hauptverzeichnis ist der fertige Build und wird nicht von Hand bearbeitet, die Quelle liegt in `src/`. Nach Änderungen also `npm run build` ausführen und die neue `index.html` mit committen. Die CI schlägt fehl, wenn sie veraltet ist.
+Danach http://localhost:5173 öffnen. Ein Doppelklick auf `index.html` im Hauptordner genügt nicht, weil Browser JavaScript Module nur über einen Webserver laden. GitHub Pages veröffentlicht jeden Push auf `main` automatisch.
 
-`npm run build` erzeugt `index.html`, eine einzelne Datei mit allem darin. Sie läuft per Doppelklick und auf jedem statischen Webserver. `npm test` prüft die Spiellogik.
+Nach Änderungen am Code wird die Einzeldatei so neu erzeugt:
+
+```
+npm install
+npm run build
+```
+
+`npm test` prüft die Spiellogik.
 
 ## Steuerung
 

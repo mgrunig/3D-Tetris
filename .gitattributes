@@ -1,2 +1,2 @@
-# Generierte Datei: überall gleiche Zeilenenden, damit der Vergleich in der CI stimmt.
-/index.html text eol=lf linguist-generated
+* text=auto eol=lf
+vendor/** linguist-vendored

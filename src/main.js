@@ -1,4 +1,3 @@
-import './style.css';
 import { Game, MODES } from './engine.js';
 import { View } from './scene.js';
 import { Sound } from './audio.js';
@@ -254,6 +253,7 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 
-if (import.meta.env.DEV) {
+// Zugriff für Tests in der Konsole, nur lokal.
+if (location.hostname === 'localhost') {
   window.__tetris = { get game() { return game; }, get state() { return state; }, view, act, frame };
 }
