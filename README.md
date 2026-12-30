@@ -11,9 +11,9 @@ npm install
 npm run dev
 ```
 
-Jeder Push auf `main` wird getestet, gebaut und auf GitHub Pages veröffentlicht (`.github/workflows/pages.yml`).
+GitHub Pages veröffentlicht den Branch `main` direkt. Die `index.html` im Hauptverzeichnis ist der fertige Build und wird nicht von Hand bearbeitet, die Quelle liegt in `src/`. Nach Änderungen also `npm run build` ausführen und die neue `index.html` mit committen. Die CI schlägt fehl, wenn sie veraltet ist.
 
-`npm run build` erzeugt `dist/index.html`, eine einzelne Datei mit allem darin. Sie läuft per Doppelklick und auf jedem statischen Webserver. `npm test` prüft die Spiellogik.
+`npm run build` erzeugt `index.html`, eine einzelne Datei mit allem darin. Sie läuft per Doppelklick und auf jedem statischen Webserver. `npm test` prüft die Spiellogik.
 
 ## Steuerung
 

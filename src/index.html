@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05131a">
+  <title>3D Tetris</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffe05c' d='M16 2 29 9 16 16 3 9z'/%3E%3Cpath fill='%23f2218a' d='M3 9l13 7v14L3 23z'/%3E%3Cpath fill='%2312c4f2' d='M29 9l-13 7v14l13-7z'/%3E%3C/svg%3E">
+</head>
+<body data-state="menu">
+  <canvas id="stage" aria-label="Spielfeld"></canvas>
+
+  <div id="hud">
+    <div class="side left">
+      <dl class="stats">
+        <div class="stat main"><dt>Punkte</dt><dd id="score">0</dd></div>
+        <div class="stat"><dt>Level</dt><dd id="level">1</dd></div>
+        <div class="stat"><dt>Schichten</dt><dd id="layers">0</dd></div>
+        <div class="stat record"><dt>Rekord</dt><dd id="best">0</dd></div>
+      </dl>
+      <div class="box gauge"><h2>Füllstand</h2><div id="gauge"></div></div>
+    </div>
+    <div class="side right">
+      <div class="box" id="next"><h2>Nächste</h2><canvas></canvas><canvas></canvas><canvas></canvas></div>
+      <div class="box"><h2>Gehalten</h2><canvas id="hold"></canvas></div>
+      <div class="tools">
+        <button id="muteButton" type="button" aria-pressed="true">Ton</button>
+        <button id="musicButton" type="button" aria-pressed="true">Musik</button>
+        <button id="pauseButton" type="button">Pause</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="popups" aria-live="polite"></div>
+  <div id="toast" role="status"></div>
+
+  <div id="pads">
+    <div>
+      <button type="button" data-action="viewLeft" aria-label="Kamera nach links">Kam ‹</button>
+      <button type="button" class="arrow" data-action="far" aria-label="Nach hinten">↑</button>
+      <button type="button" data-action="viewRight" aria-label="Kamera nach rechts">Kam ›</button>
+      <button type="button" class="arrow" data-action="left" aria-label="Nach links">←</button>
+      <button type="button" class="arrow" data-action="near" aria-label="Nach vorne">↓</button>
+      <button type="button" class="arrow" data-action="right" aria-label="Nach rechts">→</button>
+    </div>
+    <div>
+      <button type="button" data-action="tiltAway">Kippen</button>
+      <button type="button" data-action="rollRight">Rollen</button>
+      <button type="button" data-action="yawRight">Drehen</button>
+      <button type="button" data-action="hold">Halten</button>
+      <button type="button" class="drop" data-action="drop">Fallen</button>
+    </div>
+  </div>
+
+  <section id="menu" class="overlay" aria-labelledby="title">
+    <div class="sheet">
+      <h1 id="title">3D<br>Tetris</h1>
+      <p>Drehe die Steine um alle drei Achsen und fülle ganze Schichten. Volle Schichten verschwinden.</p>
+      <fieldset id="modes"><legend>Modus</legend></fieldset>
+      <div class="actions"><button type="button" class="primary" data-start data-focus>Spiel starten</button></div>
+      <dl class="keys">
+        <dt><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd></dt><dd>Verschieben, relativ zur Kamera</dd>
+        <dt><kbd>W</kbd> <kbd>S</kbd> / <kbd>A</kbd> <kbd>D</kbd> / <kbd>Q</kbd> <kbd>E</kbd></dt><dd>Kippen / Rollen / Drehen</dd>
+        <dt><kbd>Leertaste</kbd> / <kbd>Shift</kbd></dt><dd>Fallen lassen / schneller sinken</dd>
+        <dt><kbd>C</kbd> / <kbd>P</kbd></dt><dd>Stein halten / Pause</dd>
+        <dt>Maus, <kbd>,</kbd> <kbd>.</kbd></dt><dd>Kamera drehen, Mausrad zoomt</dd>
+        <dt><kbd>V</kbd> / <kbd>R</kbd> / <kbd>L</kbd></dt><dd>Draufsicht / Kamera zurück / Farbe nach Schicht</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="paused" class="overlay" aria-label="Pause" hidden>
+    <div class="sheet">
+      <h2>Pause</h2>
+      <div class="actions">
+        <button type="button" class="primary" id="resume" data-focus>Weiterspielen</button>
+        <button type="button" data-start>Neu starten</button>
+        <button type="button" data-menu>Menü</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="over" class="overlay" aria-labelledby="overTitle" hidden>
+    <div class="sheet">
+      <h2 id="overTitle">Schacht voll</h2>
+      <div class="result" id="overScore">0</div>
+      <p id="overDetail"></p>
+      <div class="actions">
+        <button type="button" class="primary" data-start data-focus>Nochmals</button>
+        <button type="button" data-menu>Menü</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
